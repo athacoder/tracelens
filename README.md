@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/athacoder/tracelens/actions/workflows/ci.yml/badge.svg)](https://github.com/athacoder/tracelens/actions/workflows/ci.yml)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
-![Tests 448](https://img.shields.io/badge/tests-448%20passing-brightgreen)
+![Tests 453](https://img.shields.io/badge/tests-453%20passing-brightgreen)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 
 ---
@@ -151,7 +151,7 @@ Full walkthrough: [docs/forensic-methodology.md](docs/forensic-methodology.md).
 | SDK & backend | Python 3.12+, Pydantic 2, FastAPI, SQLAlchemy 2, Alembic |
 | Storage | SQLite by default, PostgreSQL 16 in the container stack |
 | Frontend | Next.js 15 (App Router), React 19, TypeScript, no UI framework |
-| Quality | ruff, mypy, pytest — 448 tests |
+| Quality | ruff, mypy, pytest — 453 tests |
 | Infra | Docker Compose, GitHub Actions |
 
 Architecture decisions, including what was deliberately *not* built and why,
@@ -287,7 +287,7 @@ Methodology, ground truth, and how to add a scenario:
 ## Development
 
 ```bash
-pytest -q                    # 448 tests
+pytest -q                    # 453 tests
 ruff check . && ruff format --check .
 mypy
 alembic upgrade head         # migrations (SQLite and PostgreSQL)
