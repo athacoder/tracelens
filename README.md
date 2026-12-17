@@ -65,6 +65,14 @@ WHY DID THIS PIPELINE FAIL?
 
 That output is real — it is what `python examples/rag_pipeline/main.py` prints.
 
+The dashboard shows the same report for every stored trace. Both screenshots
+are from `docker compose up --build` with the 42 synthetic benchmark traces
+seeded into PostgreSQL:
+
+![Forensic report for a stale-retrieval trace](docs/img/forensic-report.png)
+
+![Overview across the 42 synthetic traces](docs/img/overview.png)
+
 ## Architecture
 
 ```mermaid
@@ -208,6 +216,7 @@ Or with containers:
 
 ```bash
 docker compose up --build     # db + api + web
+docker compose exec api python -m benchmark.seed_demo   # 42 synthetic traces
 docker compose down           # stop, keep the database
 docker compose down -v        # stop and delete the volume
 ```
@@ -217,6 +226,9 @@ docker compose down -v        # stop and delete the volume
 | `web` | 3000 | — |
 | `api` | 8000 | `GET /api/v1/health` (does a real database round trip) |
 | `db` | 5432 | `pg_isready` |
+
+CI builds this stack on every push, seeds it, and checks the API and the
+dashboard respond.
 
 ## SDK usage
 
@@ -322,10 +334,6 @@ kind of tool.
 - **The Anthropic provider is written against the SDK but has not been run**
   against the live API in this environment; the mock provider is the tested,
   default path.
-- **Container images have not been built.** The Docker daemon would not start
-  in the development environment, so `docker compose config` validates but the
-  images themselves are unverified. Everything else in this list has now been
-  exercised by CI, including migrations against a real PostgreSQL 16.
 
 ## Future work
 

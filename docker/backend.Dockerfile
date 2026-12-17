@@ -5,8 +5,11 @@
 # ships and makes a code-only change reuse the dependency layer.
 FROM python:3.12-slim AS builder
 
+# A slow PyPI read otherwise surfaces as a misleading "ResolutionImpossible".
 ENV PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_DEFAULT_TIMEOUT=120 \
+    PIP_RETRIES=10
 
 WORKDIR /build
 RUN python -m venv /opt/venv
@@ -21,8 +24,11 @@ RUN pip install -e ".[backend]" psycopg[binary]
 
 FROM python:3.12-slim AS runtime
 
+# The editable install in the builder points at /build, which this stage does
+# not have, so the packages are found through PYTHONPATH instead.
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONPATH=/app/backend:/app/sdk \
     PATH="/opt/venv/bin:$PATH"
 
 # curl is here for the container health check, not for the application.
